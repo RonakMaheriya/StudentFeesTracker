@@ -1,0 +1,57 @@
+﻿@model Web.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>📊 Fee Dashboard</h2>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Total Collected</div>
+            <div class="card-body">
+                <h5 class="card-title">₹@Model.TotalCollected</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-header">Total Due</div>
+            <div class="card-body">
+                <h5 class="card-title">₹@Model.TotalDue</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>🧾 Students With Pending Dues</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Total Paid</th>
+            <th>Total Due</th>
+            <th>Pending Due</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model.Dues)
+        {
+            <tr>
+                <td>@student.StudentId</td>
+                <td>@student.StudentName</td>
+                <td>₹@student.TotalPaid</td>
+                <td>₹@student.TotalDue</td>
+                <td>₹@student.PendingDue</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-controller="Student" asp-action="EditDue" asp-route-id="@student.StudentId">
+                        Edit
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

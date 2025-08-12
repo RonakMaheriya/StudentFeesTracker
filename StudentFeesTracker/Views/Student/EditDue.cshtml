@@ -1,0 +1,35 @@
+﻿
+@model Application.DTOs.StudentDueDto
+
+<h4>💰 Submit Fee Payment for @Model.StudentName</h4>
+
+<form asp-action="EditDue" method="post">
+    <input type="hidden" asp-for="StudentId" />
+
+    <div class="mb-3">
+        <label class="form-label">Total Due</label>
+        <input type="text" class="form-control" asp-for="TotalDue" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Total Paid</label>
+        <input type="text" class="form-control" asp-for="TotalPaid" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Pending Due</label>
+        <input type="text" class="form-control" asp-for="PendingDue" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Enter Payment Amount</label>
+        <input type="number" class="form-control" name="paymentAmount" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Remarks</label>
+        <input type="text" class="form-control" name="Remarks"  />
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit Payment</button>
+</form>
